@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Profile</title></head>
+<body>
+  <h1>Profile</h1>
+  <form id="name-form">
+    <label>Name <input id="name" name="name"></label>
+    <button type="submit">Save name</button>
+  </form>
+  <p id="saved" hidden></p>
+  <button id="update" type="button">Update profile</button>
+  <p id="updated" hidden>Profile updated</p>
+  <script>
+    document.getElementById('name-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const saved = document.getElementById('saved');
+      saved.textContent = `Saved ${document.getElementById('name').value}`;
+      saved.hidden = false;
+    });
+    // Left broken on purpose: a review that uses this page should report the flow.
+    document.getElementById('update').addEventListener('click', () => {
+      throw new Error('update is not wired up');
+    });
+  </script>
+</body>
+</html>
