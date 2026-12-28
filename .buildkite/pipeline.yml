@@ -1,0 +1,14 @@
+# chisel-run-fixture CI on Buildkite: https://buildkite.com/farhorizons/chisel-run-fixture, on the self-hosted fh-ci
+# queue on shipyard-runner. Buildkite keeps these steps in the pipeline's settings and this file mirrors them: change
+# both. Every branch and pull request builds, and main; a newer push cancels the older build of a branch other than main.
+# Pull requests from forks don't build. The build reports one GitHub commit status named `ci`, the check pull requests
+# merge on.
+agents:
+  queue: fh-ci
+notify:
+  - github_commit_status:
+      context: ci
+steps:
+  - label: ci
+    command: .buildkite/ci.sh
+    timeout_in_minutes: 10
